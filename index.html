@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To‑Do List (Local Storage)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <h1 id="app-title">To‑Do — Local Storage</h1>
+
+    <form id="task-form" class="task-form" aria-label="Adicionar nova tarefa">
+      <input id="task-input" type="text" placeholder="Adicione uma tarefa..." aria-label="Descrição da tarefa" required />
+      <input id="task-date" type="date" aria-label="Data de vencimento (opcional)" />
+      <select id="task-priority" aria-label="Prioridade">
+        <option value="low">Baixa</option>
+        <option value="medium" selected>Média</option>
+        <option value="high">Alta</option>
+      </select>
+      <button type="submit" class="btn add">Adicionar</button>
+    </form>
+
+    <section class="controls" aria-label="Controles">
+      <div class="filters" role="tablist" aria-label="Filtros de tarefas">
+        <button class="filter active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+        <button class="filter" data-filter="active" role="tab" aria-selected="false">Ativas</button>
+        <button class="filter" data-filter="completed" role="tab" aria-selected="false">Concluídas</button>
+      </div>
+
+      <div class="actions">
+        <select id="sort-select" aria-label="Ordenar por">
+          <option value="custom">Ordem</option>
+          <option value="date-asc">Data ↑</option>
+          <option value="date-desc">Data ↓</option>
+          <option value="priority">Prioridade</option>
+        </select>
+        <button id="clear-completed" class="btn warn">Limpar concluídas</button>
+      </div>
+    </section>
+
+    <section class="list-wrap" aria-live="polite">
+      <ul id="task-list" class="task-list" aria-label="Lista de tarefas">
+        <!-- itens gerados dinamicamente -->
+      </ul>
+    </section>
+
+    <footer class="status">
+      <span id="remaining">0</span> tarefa(s) restantes
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
